@@ -1,0 +1,42 @@
+import React from 'react';
+import { profile, skills, projects, caseStudies, experience } from '../lib/content';
+import type { CaseStudy, Project } from '../lib/content';
+import Archive from './project-archive';
+import Preview from './project-preview';
+
+export function External({ href, children, className = '' }: { href: string; children: React.ReactNode; className?: string }) {
+  return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}<span className="external-mark" aria-hidden="true">↗</span></a>;
+}
+export function Socials() {
+  return <div className="socials"><External href={profile.github}>GitHub</External><External href={profile.linkedin}>LinkedIn</External><a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a></div>;
+}
+export function Header({ inner = false }: { inner?: boolean }) {
+  const base = inner ? '/' : '';
+  return <header className="site-header"><div className="wrap nav-inner"><a className="wordmark" href={inner ? '/' : '#top'} aria-label="Madhu Sudhan home">Madhu Sudhan<span>.</span></a><nav className="desktop-nav" aria-label="Main navigation"><a href={`${base}#selected-work`}>Selected Work</a><a href={`${base}#side-projects`}>Side Projects</a><a href={`${base}#about`}>About Me</a><a href={profile.resume}>Resume</a></nav><div className="desktop-social"><Socials/></div><details className="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href={`${base}#selected-work`}>Selected Work</a><a href={`${base}#side-projects`}>Side Projects</a><a href={`${base}#about`}>About Me</a><a href={profile.resume}>Resume</a><Socials/></nav></details></div></header>;
+}
+export function Footer() { return <footer className="site-footer"><div className="wrap footer-inner"><span>© {new Date().getFullYear()} Madhu Sudhan.</span><Socials/></div></footer>; }
+export function Tags({ values }: { values: string[] }) { return <ul className="tags" aria-label="Technical focus">{values.map(v => <li key={v}>{v}</li>)}</ul>; }
+export function Facts({ study }: { study: CaseStudy }) { return <dl className="facts"><div><dt>Role</dt><dd>{study.role}</dd></div><div><dt>Scope</dt><dd>{study.scope}</dd></div><div><dt>Outcome</dt><dd>{study.result}</dd></div></dl>; }
+export function WorkLinks({ ids }: { ids: string[] }) { return <div className="work-links">{ids.map(id => projects.find(p => p.id === id)).filter((p): p is Project => Boolean(p)).map(p => <External href={p.url} key={p.id}>{p.name}</External>)}</div>; }
+export function StudyCard({ study, i }: { study: CaseStudy; i: number }) {
+  return <li className="study-card" id={`work-${study.id}`}><span className="study-index" aria-hidden="true">{String(i + 1).padStart(2,'0')}.</span><article className="study-body"><p className="context">{study.context}</p><h3><a href={`/selected-work/${study.id}/`}>{study.title}</a></h3><p className="study-lead">{study.lead}</p><Tags values={study.tags}/><div className="result"><strong>{study.result}</strong></div><Facts study={study}/><a className="read-link" href={`/selected-work/${study.id}/`}>Read case study <span aria-hidden="true">→</span></a></article></li>;
+}
+const sideInfo: Record<string, {focus:string; description:string; tags:string[]}> = {
+  schedule: {focus:'Role-based access & workforce planning', description:'An independently developed platform for personal planning, team calendars, goal management, meeting RSVPs and employee productivity. Founder, Manager and Employee roles have dedicated dashboards and permissions. Includes reporting and data exports.',tags:['RBAC','Dashboards','Reporting','Full-stack']},
+  'team-chat': {focus:'Internal communication',description:'A team chat application developed for internal business use, helping teams communicate in a shared working environment.',tags:['Application development','Team workflows']},
+  sindhooram: {focus:'Application development',description:'An application project in my development portfolio. Explore the live deployment for the available experience.',tags:['Web application']},
+  upgrade: {focus:'Language learning',description:'An English-learning application project. Explore the live deployment to see its current features.',tags:['Web application','Learning']},
+  promptopia: {focus:'Prompt discovery',description:'A prompt-related web project from my development portfolio, available as a live deployment.',tags:['Web project','Prompts']},
+};
+export function SideCard({ project }: { project: Project }) {const info=sideInfo[project.id];return <li className="side-card"><Preview id={project.id} name={project.name}/><div className="side-content"><h3>{project.name}</h3><p className="focus">Focus: {info.focus}</p><p>{info.description}</p><Tags values={info.tags}/><div className="side-links"><External href={project.url}>Live Demo</External>{project.source && <External href={project.source}>Source Code</External>}</div></div></li>;}
+export default function Portfolio() {
+  const selected = ['web-delivery','mobility','communication','commerce-automation','wallet','workforce'].map(id => caseStudies.find(c=>c.id===id)).filter((c):c is CaseStudy=>Boolean(c));
+  const side = ['schedule','team-chat','sindhooram','upgrade','promptopia'].map(id=>projects.find(p=>p.id===id)).filter((p):p is Project=>Boolean(p));
+  return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main" className="wrap"><section id="top" className="hero"><h1>{profile.name}</h1><p className="hero-title">Senior Software Engineer</p><ul className="hero-stack" aria-label="Core technologies">{['TypeScript','React','Next.js','Node.js','PostgreSQL'].map((s,i)=><li key={s}>{i>0 && <span aria-hidden="true">/</span>}{s}</li>)}</ul><div className="hero-actions flex flex-wrap gap-3"><a className="primary-action" href="#selected-work">View selected work <span aria-hidden="true">↓</span></a><a className="secondary-action" href={profile.resume} download>Download resume <span aria-hidden="true">↓</span></a></div></section>
+  <section className="section skills-section" id="skills"><h2>Skills</h2><div className="skills-grid">{skills.map(s=><div className="skill-row" key={s.title}><h3>{s.title}</h3><p>{s.items.join(', ')}</p></div>)}</div></section>
+  <section className="section selected-section" id="selected-work"><h2>Selected Work</h2><p className="section-intro">Client platforms, internal business tools and software features I developed or contributed to, with a closer look at the requirements, decisions and implementation.</p><ol className="study-list">{selected.map((s,i)=><StudyCard key={s.id} study={s} i={i}/>)}</ol></section>
+  <section className="section" id="side-projects"><h2>Side Projects &amp; Applications</h2><p className="section-intro">Independent software projects and internal applications, with live demos wherever available.</p><ul className="side-list">{side.map(p=><SideCard key={p.id} project={p}/>)}</ul></section>
+  <section className="section" id="project-archive"><h2>Project Archive</h2><p className="section-intro">A collection of {projects.length} project links across healthcare, commerce, business websites and software applications.</p><Archive/></section>
+  <section className="section" id="about"><h2>About Me</h2><div className="about-copy"><p>{profile.summary}</p><p>I have delivered 40+ projects across professional and independent work, with experience serving clients in India, the United Kingdom and Canada. I enjoy understanding how a business works, planning how data should flow and turning those requirements into functional software.</p><p>Based in {profile.location}. Interested in full-stack software engineering, backend systems and product development.</p></div><h3 className="subheading">Experience</h3><div className="experience-list">{experience.map(j=><article className="experience-row" key={j.company}><p className="context">{j.dates}</p><div><h3>{j.title}</h3><p className="company">{j.company}</p><p>{j.summary}</p><WorkLinks ids={j.links}/></div></article>)}</div><h3 className="subheading">Education</h3><p><strong>Osmania University</strong> — Bachelor of Commerce (B.Com), General</p><p className="muted">Additional coursework in Typography and Color Theory.</p><div className="about-contact"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.resume} download>Download resume <span aria-hidden="true">↓</span></a></div></section>
+  </main><Footer/></>;
+}

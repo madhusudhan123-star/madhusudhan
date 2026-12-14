@@ -1,0 +1,77 @@
+/* Fallback editorial palette. Run npm run match-reference to sample the live reference.
+   These defaults are NOT claimed to be the reference's actual computed CSS. */
+:root {
+  --page:#fafaf9; --ink:#292c32; --heading:#181a1f; --muted:#61666e;
+  --accent:#365b86; --link:#2b527f; --line:#e0e1e2;
+  --nav-bg:#fafaf9; --card-bg:#fff; --card-border:#dedfe1;
+  --button-bg:#252a32; --button-text:#fff; --button-border:#d2d4d7;
+  --secondary-bg:transparent; --secondary-text:#292c32;
+  --tag-bg:#f3f4f5; --tag-text:#4e555e; --tag-border:#e2e4e6;
+  --result-bg:#f1f4f7; --result-text:#365b86; --preview-bg:#f1f2f3;
+  --body-font:Arial,Helvetica,sans-serif; --heading-font:Arial,Helvetica,sans-serif;
+  --mono-font:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --body-size:15px; --body-line:1.65; --body-weight:400; --small-size:13px;
+  --hero-size:58px; --hero-line:1.08; --hero-weight:700; --hero-tracking:-.055em;
+  --role-size:25px; --role-weight:400; --hero-top:83px; --hero-bottom:69px;
+  --section-title-size:29px; --section-title-weight:650; --project-title-size:23px;
+  --project-title-weight:650; --article-title-size:43px; --result-size:23px; --tag-size:12px;
+  --content-width:1020px; --gutter:28px; --nav-height:68px; --section-gap:43px;
+  --card-padding:25px; --card-gap:18px; --skill-gap:58px;
+  --button-radius:5px; --card-radius:7px; --tag-radius:4px;
+  --mobile-hero-size:42px; --mobile-role-size:21px; --mobile-section-title-size:26px;
+  --mobile-project-title-size:20px; --mobile-article-title-size:32px;
+  --mobile-hero-top:57px; --mobile-hero-bottom:45px; --mobile-section-gap:33px; --mobile-card-padding:18px;
+}
+
+/* LIVE_REFERENCE_TOKENS */
+:root {
+  --page: rgb(255, 255, 255);
+  --ink: rgb(17, 17, 17);
+  --heading: rgb(17, 17, 17);
+  --muted: rgb(107, 107, 103);
+  --accent: rgb(17, 17, 17);
+  --link: rgb(17, 17, 17);
+  --nav-bg: rgb(255, 255, 255);
+  --card-bg: rgb(255, 255, 255);
+  --button-bg: rgb(17, 17, 17);
+  --button-text: rgb(255, 255, 255);
+  --button-border: rgb(201, 201, 196);
+  --secondary-bg: transparent;
+  --secondary-text: rgb(17, 17, 17);
+  --tag-bg: transparent;
+  --tag-text: rgb(74, 74, 72);
+  --tag-border: rgb(230, 230, 226);
+  --preview-bg: rgb(255, 255, 255);
+  --result-text: rgb(17, 17, 17);
+  --result-bg: rgb(255, 255, 255);
+  --body-font: __Inter_e571df, __Inter_Fallback_e571df, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-font: __Schibsted_Grotesk_9e42e1, ui-sans-serif, system-ui, sans-serif;
+  --body-size: 14px;
+  --body-line: 28.9px;
+  --body-weight: 400;
+  --small-size: 12px;
+  --hero-size: 96px;
+  --hero-line: 100.8px;
+  --hero-weight: 600;
+  --hero-tracking: -3.36px;
+  --role-size: 43.9904px;
+  --role-weight: 500;
+  --section-title-size: 43.9904px;
+  --section-title-weight: 600;
+  --project-title-size: 31.9984px;
+  --project-title-weight: 600;
+  --tag-size: 12px;
+  --button-radius: 8px;
+  --card-radius: 0px;
+  --tag-radius: 4px;
+  --content-width: 1296px;
+  --nav-height: 65px;
+  --hero-top: 63.9968px;
+  --hero-bottom: 63.9968px;
+  --mobile-hero-size: 45.4505px;
+  --mobile-role-size: 30.3824px;
+  --mobile-section-title-size: 30.3824px;
+  --mobile-project-title-size: 24.2179px;
+  --mobile-hero-top: 40.6658px;
+  --mobile-hero-bottom: 40.6658px;
+}
